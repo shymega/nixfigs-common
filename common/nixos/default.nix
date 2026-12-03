@@ -31,7 +31,6 @@ in
         ./keychron.nix
         ./networking.nix
         ./specialisations.nix
-        ./systemd-initrd.nix
         ./utils
       ]
       ++ (
