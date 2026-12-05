@@ -15,8 +15,9 @@
     == "HEIMDALL-LINUX"
     || hostname == "MJOLNIR-LINUX"
     || hostname == "FREYR-LINUX"
+    || hostname == "MIMIR-LINUX"
     || hostname == "THIRA-LINUX";
-  isWorkPersonal = hostname == "HEIMDALL-LINUX" || hostname == "MJOLNIR-LINUX" || hostname == "FREYR-LINUX";
+  isWorkPersonal = hostname == "HEIMDALL-LINUX" || hostname == "MJOLNIR-LINUX" || hostname == "FREYR-LINUX" || hostname == "MIMIR-LINUX";
   isDeltaZero = hostname == "delta-zero";
 in
   {
