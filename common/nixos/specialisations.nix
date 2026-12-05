@@ -12,6 +12,7 @@
     config.networking.hostName
     == "HEIMDALL-LINUX"
     || config.networking.hostName == "FREYR-LINUX"
+    || config.networking.hostName == "MIMIR-LINUX"
     || config.networking.hostName == "MJOLNIR-LINUX";
 
   hasNvidia = lib.elem "nvidia" config.services.xserver.videoDrivers;
