@@ -152,7 +152,6 @@ in
       ACTION=="add|change", SUBSYSTEM=="usb", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6366", ATTR{power/autosuspend}="-1"
     '';
 
-    users.mutableUsers = false;
     services.atd.enable = true;
     programs.nix-ld.enable = true;
     programs.java.binfmt = true;
