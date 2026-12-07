@@ -67,6 +67,7 @@ in {
         substituters = lib.mkForce [
           "https://atuin.cachix.org?priority=10"
           "https://cache.flox.dev?priority=10"
+          "https://cache.lantian.pub/lantian?priority=10"
           "https://cache.nixos.org/?priority=5"
           "https://hyprland.cachix.org/?priority=10"
           "https://install.determinate.systems"
@@ -82,6 +83,7 @@ in {
           "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
           "floxhub-1:0QOAlcobcEvq1mqEf4qAYCaWnTTOXpyoRv/PmqfSixM="
           "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+          "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
           "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
           "nixbuild.net/VNUM6K-1:ha1G8guB68/E1npRiatdXfLZfoFBddJ5b2fPt3R9JqU="
           "numtide.cachix.org-1:2ps1kLBUWjxIneOy1Ik6cQjb41X0iXVXeHigGmycPPE="
