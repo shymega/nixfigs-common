@@ -142,10 +142,6 @@ in
 
       # Block monitor's internal Prolific hub - prevents touchscreen/trackpad from enumerating
       ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="2586", ATTR{authorized}="0"
-      # WingCool touchscreen
-      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="27c6", ATTRS{idProduct}=="0529", ATTR{authorized}="0"
-      # Fake Magic Trackpad (touch pointer device)
-      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="0265", ATTR{authorized}="0"
     '';
 
     # Block the monitor's Prolific hub in stage 1 too, otherwise its touchscreen/trackpad
