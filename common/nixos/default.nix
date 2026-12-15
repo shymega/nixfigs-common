@@ -148,6 +148,12 @@ in
       ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="0265", ATTR{authorized}="0"
     '';
 
+    # Block the monitor's Prolific hub in stage 1 too, otherwise its touchscreen/trackpad
+    # flap with bandwidth errors (-28) until the main udev rules apply after switch-root.
+    boot.initrd.services.udev.rules = ''
+      ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="2586", ATTR{authorized}="0"
+    '';
+
     services.atd.enable = true;
     programs.nix-ld.enable = true;
     programs.java.binfmt = true;
