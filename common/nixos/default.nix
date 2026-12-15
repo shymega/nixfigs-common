@@ -146,10 +146,6 @@ in
       ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="27c6", ATTRS{idProduct}=="0529", ATTR{authorized}="0"
       # Fake Magic Trackpad (touch pointer device)
       ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="05ac", ATTRS{idProduct}=="0265", ATTR{authorized}="0"
-
-      # Sonix USB 2.0 Camera - disable autosuspend, KVM/hub chain already causes
-      # intermittent drops; suspending on top of that makes it worse
-      ACTION=="add|change", SUBSYSTEM=="usb", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6366", ATTR{power/autosuspend}="-1"
     '';
 
     services.atd.enable = true;
