@@ -118,22 +118,26 @@ in {
         !include ${config.age.secrets.nix_conf_access_tokens.path}
       '';
       package = let
-        determinateNixPkg = let
-          inherit (inputs.determinate.inputs.nix.packages.${pkgs.stdenv.hostPlatform.system}) default;
-          detnixPatch = pkgs.fetchpatch {
-            url = "https://github.com/user-attachments/files/27144728/detnix.patch";
-            hash = "sha256-oEeOigJJrT4vVKkGddqwpjhT+6b/pJC/7GPbe2G2OAs=";
-          };
-          # The `ps` nix-functional-test fails outside of a real process tree
-          # (e.g. in our build sandboxes), so skip it.
-          skipPsFunctionalTestPatch = ./nix-functional-tests-skip-ps.patch;
-        in
-          default.appendPatches [
-            detnixPatch
-            skipPsFunctionalTestPatch
-          ];
+        inherit (inputs.determinate.inputs.nix.packages.${pkgs.stdenv.hostPlatform.system}) default nix-functional-tests;
+        # The `ps` functional test fails on nixbuild.net, whose sandbox hides
+        # the builder's child processes from `nix ps`. Skip it in the
+        # functional tests only: the Nix libraries and binaries keep their
+        # cached paths, so only the tests and the top-level wrapper build.
+        # TODO: Drop once reported to/fixed by Determinate Systems.
+        functionalTests = nix-functional-tests.overrideAttrs (old: {
+          patches = (old.patches or []) ++ [./nix-functional-tests-skip-ps.patch];
+          # The patch is relative to the Nix source root, but this
+          # derivation's sourceRoot is tests/functional.
+          patchFlags = ["-p3"];
+        });
       in
-        lib.mkForce determinateNixPkg;
+        lib.mkForce (default.overrideAttrs (old: {
+          checkInputs = map (input:
+            if (input.pname or "") == "nix-functional-tests"
+            then functionalTests
+            else input)
+          old.checkInputs;
+        }));
       registry = lib.mkForce {
         n.flake = inputs.nixfigs-common;
         nixpkgs.flake = inputs.nixfigs-common;
