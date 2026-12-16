@@ -67,6 +67,7 @@ in {
         substituters = lib.mkForce [
           "https://atuin.cachix.org?priority=10"
           "https://cache.flox.dev?priority=10"
+          "https://claude-code.cachix.org?priority=10"
           "https://cache.lantian.pub/lantian?priority=10"
           "https://cache.nixos.org/?priority=5"
           "https://hyprland.cachix.org/?priority=10"
@@ -80,6 +81,7 @@ in {
           "atuin.cachix.org-1:aNJ8IU+udXIYNtrF+LHH8yIzXqgmva4hVnuHq2REgK0="
           "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
           "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+          "claude-code.cachix.org-1:YeXf2aNu7UTX8Vwrze0za1WEDS+4DuI2kVeWEE4fsRk="
           "flox-cache-public-1:7F4OyH7ZCnFhcze3fJdfyXYLQw/aV7GEed86nQ7IsOs="
           "floxhub-1:0QOAlcobcEvq1mqEf4qAYCaWnTTOXpyoRv/PmqfSixM="
           "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
