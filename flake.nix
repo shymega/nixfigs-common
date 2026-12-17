@@ -62,6 +62,7 @@
     nixpkgs-shymega.follows = "nixfigs-pkgs/nixpkgs-shymega";
     nixfigs-helpers = {
       url = "github:shymega/nixfigs-helpers";
+      inputs.nixfigs-pkgs.follows = "nixfigs-pkgs";
       inputs.agenix.follows = "agenix";
       inputs.flake-compat.follows = "flake-compat";
       inputs.nixpkgs.follows = "nixpkgs";
