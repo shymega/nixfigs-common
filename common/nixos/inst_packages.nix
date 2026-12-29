@@ -8,6 +8,7 @@
     aria2
     curl
     dovecot_pigeonhole
+    encfs
     fido2luks
     fuse
     git
