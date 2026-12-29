@@ -27,6 +27,7 @@ in
         ./bluetooth.nix
         ./fido2.nix
         ./firmware.nix
+        ./fuse.nix
         ./inst_packages.nix
         ./kernel_params.nix
         ./keychron.nix
