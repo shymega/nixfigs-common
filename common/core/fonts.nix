@@ -25,6 +25,18 @@ in
           description = "Enables XDG font symlinking.";
           default = config.nixfigs.fonts.enable;
         };
+        windows = {
+          enable = mkOption {
+            type = with types; bool;
+            description = ''
+              Enables the fonts from a Windows installation. These have to be
+              added to the Nix store by hand first, or the build fails with
+              instructions.
+            '';
+            default = false;
+          };
+          package = mkPackageOption pkgs "windows-fonts" {};
+        };
       };
     };
 
@@ -44,6 +56,7 @@ in
           vista-fonts
         ];
       })
+      (mkIf cfg.windows.enable {fonts.packages = [cfg.windows.package];})
       (mkIf (config.nixfigs.fonts.xdg.enable && isLinux) {fonts.fontDir.enable = true;})
     ];
   }
