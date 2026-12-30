@@ -23,6 +23,8 @@
     pciutils
     powertop
     smartmontools
+    sync-nixfigs
+    sync-nixos
     syncthing
     tmux
     usbutils
