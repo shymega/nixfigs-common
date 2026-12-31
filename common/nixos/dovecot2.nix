@@ -25,6 +25,8 @@ in {
       mailbox_list_layout = "fs";
       mail_driver = "maildir";
       listen = "127.0.0.1, ::1${lib.optionalString (config.networking.hostName == "delta-zero") ", 100.70.185.78"}";
+      # No certificate is configured, so don't advertise STARTTLS.
+      ssl = false;
       mail_uid = "1000";
       mail_gid = "100";
 
