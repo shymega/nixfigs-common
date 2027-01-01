@@ -4,6 +4,7 @@
 #
 {pkgs, ...}: let
   inherit (pkgs.lib) getExe';
+  inherit (pkgs) writeShellScript;
 in {
   systemd = {
     services = {
@@ -25,9 +26,13 @@ in {
           Description = "Network condition helper for MiFi connections";
           PartOf = ["network-mifi.target"];
         };
+        path = [pkgs.nm-scripts];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = "true";
+          ExecCondition = writeShellScript "network-mifi-condition" ''
+            [[ "$(net-name)" == dzr_* ]]
+          '';
           ExecStart = "-${getExe' pkgs.coreutils "touch"} /tmp/network-mifi.flag";
           ExecStop = "-${getExe' pkgs.coreutils "rm"} /tmp/network-mifi.flag";
         };
@@ -38,9 +43,13 @@ in {
           Description = "Network condition helper for captive portals";
           PartOf = ["network-portal.target"];
         };
+        path = with pkgs; [curl iproute2 jq nm-scripts shymega-scripts];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = "true";
+          ExecCondition = writeShellScript "network-portal-condition" ''
+            net-name && net-is-portal
+          '';
           ExecStart = "-${getExe' pkgs.coreutils "touch"} /tmp/network-portal.flag";
           ExecStop = "-${getExe' pkgs.coreutils "rm"} /tmp/network-portal.flag";
         };
@@ -51,9 +60,17 @@ in {
           Description = "Network condition helper for family network";
           PartOf = ["network-rnet.target"];
         };
+        path = with pkgs; [iputils nm-scripts shymega-scripts];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = "true";
+          ExecCondition = writeShellScript "network-rnet-condition" ''
+            case "$(net-name)" in
+            RNET) exit 0 ;;
+            ethernet.online) [[ "$(net-is-rnet)" == "RNET" ]] ;;
+            *) exit 1 ;;
+            esac
+          '';
           ExecStart = "-${getExe' pkgs.coreutils "touch"} /tmp/network-rnet.flag";
           ExecStop = "-${getExe' pkgs.coreutils "rm"} /tmp/network-rnet.flag";
         };
@@ -74,25 +91,29 @@ in {
       };
     };
 
+    # BindsTo, as a target with Requires still starts when ExecCondition fails.
     targets = {
       network-mifi = {
         unitConfig = {
           Description = "Connected to MiFi";
-          Requires = ["network-mifi.service"];
+          BindsTo = ["network-mifi.service"];
+          After = ["network-mifi.service"];
         };
       };
 
       network-portal = {
         unitConfig = {
           Description = "Connected to captive portal";
-          Requires = ["network-portal.service"];
+          BindsTo = ["network-portal.service"];
+          After = ["network-portal.service"];
         };
       };
 
       network-rnet = {
         unitConfig = {
           Description = "Connected to family network";
-          Requires = ["network-rnet.service"];
+          BindsTo = ["network-rnet.service"];
+          After = ["network-rnet.service"];
         };
       };
       network-vpn = {
