@@ -22,7 +22,7 @@
     mifi = {
       description = "Connected to MiFi";
       path = [pkgs.nm-scripts];
-      condition = ''[[ "$(net-name)" == dzr_* ]]'';
+      condition = ''[[ "$(net-name)" == dzr_* || "$(net-name)" == "R.NET-Travel" ]]'';
     };
     portal = {
       description = "Connected to captive portal";
