@@ -8,7 +8,7 @@
   inputs,
   ...
 }: let
-  inherit (pkgs.lib) optionals hasSuffix;
+  inherit (pkgs.lib) optionals hasSuffix mkIf;
 in {
   networking.networkmanager = {
     dns = "systemd-resolved";
@@ -30,6 +30,23 @@ in {
         type = "basic";
       }
     ];
+  };
+
+  # NetworkManager remembers if Wi-Fi was turned off by 05-wireless-toggle, so
+  # turn it back on if booting without Ethernet.
+  systemd.services.wireless-boot-check = mkIf (hasSuffix "-LINUX" config.networking.hostName) {
+    description = "Turn on Wi-Fi if Ethernet isn't connected";
+    wantedBy = ["multi-user.target"];
+    requires = ["NetworkManager.service"];
+    after = ["NetworkManager.service"];
+    path = [pkgs.networkmanager];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      nmcli -t -f TYPE,STATE device status | grep -qxF ethernet:connected || nmcli radio wifi on
+    '';
   };
 
   networking.extraHosts = ''
