@@ -31,14 +31,8 @@
     };
     rnet = {
       description = "Connected to family network";
-      path = with pkgs; [iputils nm-scripts shymega-scripts];
-      condition = ''
-        case "$(net-name)" in
-        RNET) exit 0 ;;
-        ethernet.online) [[ "$(net-is-rnet)" == "RNET" ]] ;;
-        *) exit 1 ;;
-        esac
-      '';
+      path = with pkgs; [curl nm-scripts shymega-scripts];
+      condition = ''[[ "$(net-is-rnet)" == "RNET" ]]'';
     };
     vpn = {
       description = "Connected to a VPN";
