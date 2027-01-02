@@ -3,14 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 {
-  libx,
-  self,
   config,
   pkgs,
   inputs,
   ...
 }: let
-  inherit (libx) isNixOS;
   inherit (pkgs.lib) optionals hasSuffix;
 in {
   networking.networkmanager = {
@@ -27,13 +24,9 @@ in {
     ethernet.macAddress = "stable";
     wifi.powersave = true;
     enable = true;
-    dispatcherScripts = optionals (isNixOS && hasSuffix "-LINUX" config.networking.hostName) [
+    dispatcherScripts = optionals (hasSuffix "-LINUX" config.networking.hostName) [
       {
-        source = "${self}/static/nixos/rootfs/etc/NetworkManager/dispatcher.d/05-wireless-toggle";
-        type = "basic";
-      }
-      {
-        source = "${self}/static/nixos/rootfs/etc/NetworkManager/dispatcher.d/10-net-targets";
+        source = import ./networkmanager/dispatcher-scripts.d/05-wireless-toggle.nix {inherit pkgs;};
         type = "basic";
       }
     ];
