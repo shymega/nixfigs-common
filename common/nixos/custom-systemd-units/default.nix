@@ -9,4 +9,6 @@
     ./power-mangement.nix
     ./displaylink-watchdog.nix
   ];
+
+  nixfigs.networkTargets.enable = true;
 }
