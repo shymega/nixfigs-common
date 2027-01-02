@@ -36,7 +36,7 @@
         formatting = treeFmtEval.${pkgs}.config.build.wrapper;
       })
       // forEachSystem (system: {
-        pre-commit-check = import "${inputs.nixfigs-helpers.helpers.checks}" {
+        pre-commit-check = import inputs.nixfigs-helpers.helpers.checks {
           inherit self system;
           inherit (inputs.nixfigs-helpers) inputs;
           inherit (inputs.nixpkgs) lib;
